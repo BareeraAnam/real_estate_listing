@@ -1,0 +1,19 @@
+from django.db.models.signals import (post_save)
+from django.dispatch import receiver
+from .models import Property
+
+@receiver(
+    post_save,
+    sender=Property
+)
+def property_created(
+    sender,
+    instance,
+    created,
+    **kwargs
+):
+
+    if created:
+        print(
+            "Property Created"
+        )
